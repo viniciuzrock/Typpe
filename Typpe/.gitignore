@@ -1,0 +1,33 @@
+# Build
+bin/
+obj/
+
+# IDE - Rider / Visual Studio
+.idea/
+.vs/
+*.user
+*.suo
+
+# MAUI / Android
+*.apk
+*.aab
+*.keystore
+
+# MAUI / iOS
+*.ipa
+*.dSYM/
+
+# MAUI / Windows
+*.msix
+*.msixbundle
+AppPackages/
+
+# NuGet
+*.nupkg
+packages/
+.nuget/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

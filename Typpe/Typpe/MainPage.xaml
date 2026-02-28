@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:helpers="clr-namespace:Typpe.Helpers"
+             x:Class="Typpe.MainPage">
+
+    <Border StrokeThickness="1"
+            Stroke="#1E2532"
+            BackgroundColor="#0B0F15"
+            StrokeShape="RoundRectangle 14"
+            VerticalOptions="Fill" 
+            HorizontalOptions="Fill"
+            Padding="0">
+        
+        <VerticalStackLayout>
+
+            <Grid ColumnDefinitions="Auto, *, Auto, Auto" HeightRequest="65" Padding="20,0">
+                
+                <Grid.Background>
+                    <RadialGradientBrush Center="0.5, 0.0" Radius="1.0">
+                        <GradientStop Color="#1A2433" Offset="0.0" /> <GradientStop Color="#0B0F15" Offset="1.0" /> </RadialGradientBrush>
+                </Grid.Background>
+                
+                <Label Grid.Column="0" 
+                       Text="{x:Static helpers:FluentIcons.Search}"
+                       FontFamily="SegoeFluentIcons"
+                       TextColor="#30ABE8"
+                       FontSize="20" 
+                       VerticalOptions="Center" 
+                       Margin="0,2,12,0"/>
+                
+                <Entry x:Name="SearchInput"
+                       Grid.Column="1"
+                       Placeholder="Digite um comando..."
+                       TextColor="White"
+                       PlaceholderColor="#4C556A"
+                       FontSize="22"
+                       BackgroundColor="Transparent"
+                       VerticalOptions="Center"
+                       ClearButtonVisibility="WhileEditing"
+                       TextChanged="OnInputTextChanged"/>
+                       
+                <Border x:Name="ContextTagBorder" 
+                        Grid.Column="2" 
+                        IsVisible="False"
+                        StrokeShape="RoundRectangle 12" 
+                        Padding="12,4" 
+                        VerticalOptions="Center" 
+                        Margin="0,0,12,0">
+                    <Label x:Name="ContextTagLabel" Text="Arquivos" FontSize="11" FontAttributes="Bold" VerticalOptions="Center" />
+                </Border>
+                
+                <Label Grid.Column="3" Text="TYPPE" TextColor="#30ABE8" FontSize="10" FontAttributes="Bold" CharacterSpacing="2.5" VerticalOptions="Center"/>
+            </Grid>
+
+            <BoxView HeightRequest="1" HorizontalOptions="Fill">
+                <BoxView.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#1E2532" Offset="0.0" />
+                        <GradientStop Color="#30ABE8" Offset="0.5" />
+                        <GradientStop Color="#1E2532" Offset="1.0" />
+                    </LinearGradientBrush>
+                </BoxView.Background>
+            </BoxView>
+
+            <Grid ColumnDefinitions="*, Auto" Padding="20,0" HeightRequest="45" BackgroundColor="Transparent">
+                
+                <Grid Grid.Column="0">
+                    <HorizontalStackLayout x:Name="HomeLegendsGroup" Spacing="20" IsVisible="True" VerticalOptions="Center">
+                        <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                            <Border StrokeThickness="0" BackgroundColor="#161B22" StrokeShape="RoundRectangle 6" Padding="8,4">
+                                <Label Text="a" TextColor="#A0A8C0" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" Margin="0,-1,0,0"/>
+                            </Border>
+                            <Label Text="Arquivos" TextColor="#858A9B" FontSize="13" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+
+                        <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                            <Border StrokeThickness="0" BackgroundColor="#161B22" StrokeShape="RoundRectangle 6" Padding="8,4">
+                                <Label Text="w" TextColor="#A0A8C0" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" Margin="0,-1,0,0"/>
+                            </Border>
+                            <Label Text="Texto" TextColor="#858A9B" FontSize="13" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout x:Name="FilesLegendsGroup" Spacing="15" IsVisible="False" VerticalOptions="Center">
+                        <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                            <Border StrokeThickness="0" BackgroundColor="#161B22" StrokeShape="RoundRectangle 6" Padding="8,4">
+                                <Label Text="tab" TextColor="#A0A8C0" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" Margin="0,-1,0,0"/>
+                            </Border>
+                            <Label Text="voltar" TextColor="#858A9B" FontSize="13" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </HorizontalStackLayout>
+                </Grid>
+
+                <HorizontalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                    <Border StrokeThickness="0" BackgroundColor="#161B22" StrokeShape="RoundRectangle 6" Padding="8,4">
+                        <Label Text="esc" TextColor="#A0A8C0" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" Margin="0,-1,0,0"/>
+                    </Border>
+                    <Label Text="sair" TextColor="#858A9B" FontSize="13" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Grid>
+
+            <VerticalStackLayout x:Name="FilesCardsContainer" IsVisible="False" BackgroundColor="Transparent">
+                <BoxView HeightRequest="1" Color="#161B22" HorizontalOptions="Fill" Margin="0,0,0,15"/>
+
+                <HorizontalStackLayout Spacing="30" HorizontalOptions="Center" Padding="20,5,20,30">
+                    
+                    <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                        <Border BackgroundColor="#121720" StrokeThickness="1" Stroke="#1E2532" StrokeShape="RoundRectangle 16" WidthRequest="75" HeightRequest="75">
+                            <Label Text="{x:Static helpers:FluentIcons.Document}" FontFamily="SegoeFluentIcons" TextColor="#30ABE8" FontSize="32" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Border>
+                        <HorizontalStackLayout Spacing="6" HorizontalOptions="Center">
+                            <Border StrokeThickness="0" BackgroundColor="#161B22" StrokeShape="RoundRectangle 6" Padding="6,2">
+                                <Label Text="d" TextColor="#858A9B" FontSize="12" FontAttributes="Bold" VerticalOptions="Center"/>
+                            </Border>
+                            <Label Text="Documentos" TextColor="#858A9B" FontSize="12" VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                        <Border BackgroundColor="#121720" StrokeThickness="1" Stroke="#1E2532" StrokeShape="RoundRectangle 16" WidthRequest="75" HeightRequest="75">
+                            <Label Text="{x:Static helpers:FluentIcons.Download}" FontFamily="SegoeFluentIcons"  TextColor="#30ABE8" FontSize="32" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Border>
+                        <HorizontalStackLayout Spacing="6" HorizontalOptions="Center">
+                            <Border StrokeThickness="0" BackgroundColor="#161B22" StrokeShape="RoundRectangle 6" Padding="6,2">
+                                <Label Text="e" TextColor="#858A9B" FontSize="12" FontAttributes="Bold" VerticalOptions="Center"/>
+                            </Border>
+                            <Label Text="Downloads" TextColor="#858A9B" FontSize="12" VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                        <Border BackgroundColor="#121720" StrokeThickness="1" Stroke="#1E2532" StrokeShape="RoundRectangle 16" WidthRequest="75" HeightRequest="75">
+                            <Label Text="{x:Static helpers:FluentIcons.Image}" FontFamily="SegoeFluentIcons"  TextColor="#30ABE8" FontSize="32" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Border>
+                        <HorizontalStackLayout Spacing="6" HorizontalOptions="Center">
+                            <Border StrokeThickness="0" BackgroundColor="#161B22" StrokeShape="RoundRectangle 6" Padding="6,2">
+                                <Label Text="i" TextColor="#858A9B" FontSize="12" FontAttributes="Bold" VerticalOptions="Center"/>
+                            </Border>
+                            <Label Text="Imagens" TextColor="#858A9B" FontSize="12" VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </Border>
+</ContentPage>
